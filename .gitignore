@@ -1,0 +1,25 @@
+# --- Python System Files (Ye bekar hote hain) ---
+__pycache__/
+*.py[cod]
+*$py.class
+
+# --- Database (Local DB GitHub par nahi jana chahiye) ---
+*.db
+*.sqlite3
+memories.db
+
+# --- Environment Variables (Secrets) ---
+.env
+venv/
+env/
+
+# --- User Uploads (Images/Videos GitHub par mat bhejo) ---
+# Hum folders ko rakhna chahte hain, par unke andar ki files ko nahi
+static/images/*
+!static/images/.gitkeep
+static/videos/*
+!static/videos/.gitkeep
+
+# --- OS System Files ---
+.DS_Store
+Thumbs.db
