@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/about.css') }}">
+<div class="page-header">
+    <h1>About Us</h1>
+    <p>We help you save your memories forever.</p>
+</div>
+
+<div class="container">
+    <div class="info-card">
+        <h2 style="color: #667eea;">Our Story</h2>
+        <p style="line-height: 1.8; font-size: 1.1rem; color: #555;">
+            Welcome to <strong>MemoryShare</strong>. This platform was built with the idea that every photo and video tells a story. 
+            Whether you want to share your moments with the world or keep them safe in your private collection, 
+            we provide the space for you.
+        </p>
+        
+        <div style="margin-top: 40px; display: flex; justify-content: space-around; flex-wrap: wrap;">
+            <div>
+                <h3 style="font-size: 2rem; color: #764ba2;">Secure</h3>
+                <p>Private & Encrypted</p>
+            </div>
+            <div>
+                <h3 style="font-size: 2rem; color: #f5576c;">Fast</h3>
+                <p>Quick Uploads</p>
+            </div>
+            <div>
+                <h3 style="font-size: 2rem; color: #667eea;">Free</h3>
+                <p>Community Driven</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

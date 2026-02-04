@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block extra_css %}
+<style>
+    .view-container {
+        max-width: 900px;
+        margin: 40px auto;
+        background: rgba(255, 255, 255, 0.6);
+        backdrop-filter: blur(20px);
+        border-radius: 30px;
+        padding: 30px;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+        border: 1px solid rgba(255, 255, 255, 0.7);
+    }
+
+    .media-wrapper {
+        width: 100%;
+        border-radius: 20px;
+        overflow: hidden;
+        background: #000;
+        margin-bottom: 25px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .full-media {
+        width: 100%;
+        max-height: 600px;
+        display: block;
+        object-fit: contain; /* Photo/Video ko poora dikhayega bina kate */
+    }
+
+    .content-box h1 {
+        font-size: 2.2rem;
+        font-weight: 800;
+        color: #333;
+        margin-bottom: 10px;
+    }
+
+    .meta-data {
+        display: flex;
+        justify-content: space-between;
+        color: #666;
+        font-size: 0.9rem;
+        padding-bottom: 15px;
+        border-bottom: 1px solid rgba(0,0,0,0.05);
+        margin-bottom: 20px;
+    }
+
+    .description-text {
+        font-size: 1.1rem;
+        line-height: 1.6;
+        color: #444;
+        background: rgba(255, 255, 255, 0.3);
+        padding: 20px;
+        border-radius: 15px;
+    }
+
+    .back-btn {
+        display: inline-block;
+        margin-top: 30px;
+        color: #ff007a;
+        font-weight: 700;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+    .back-btn:hover {
+        transform: translateX(-5px);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="view-container">
+    <div class="media-wrapper">
+        {% if post.file_type == 'image' %}
+            <img src="{{ url_for('static', filename='images/' + post.filename) }}" class="full-media">
+        {% else %}
+            <video controls autoplay class="full-media">
+                <source src="{{ url_for('static', filename='videos/' + post.filename) }}" type="video/mp4">
+            </video>
+        {% endif %}
+    </div>
+
+    <div class="content-box">
+        <h1>{{ post.title }}</h1>
+        
+        <div class="meta-data">
+            <span>By <strong>{{ post.author.username }}</strong></span>
+            <span>📅 {{ post.timestamp.strftime('%d %B, %Y') }}</span>
+            <span class="badge">{{ post.visibility|upper }}</span>
+        </div>
+
+        <div class="description-text">
+            {{ post.description if post.description else "No description provided for this memory." }}
+        </div>
+
+        <!-- SMART BACK BUTTON FIX -->
+        {% if post.file_type == 'image' %}
+            <a href="{{ url_for('gallery_photos') }}" class="back-btn">← Back to Photo Gallery</a>
+        {% else %}
+            <a href="{{ url_for('gallery_videos') }}" class="back-btn">← Back to Video Gallery</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

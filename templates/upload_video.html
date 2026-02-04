@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/forms.css') }}">{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h2>🎥 Upload New Video</h2>
+    <form method="POST" enctype="multipart/form-data">
+        <!-- Title -->
+        <div class="form-group">
+            <label>Video Title</label>
+            <input type="text" name="title" placeholder="A name for your moment..." required>
+        </div>
+
+        <!-- Description -->
+        <div class="form-group">
+            <label>Description (Optional)</label>
+            <textarea name="desc" rows="3" placeholder="Tell the story behind this video..."></textarea>
+        </div>
+
+        <!-- Professional Drag & Drop Area -->
+        <div class="file-upload-wrapper" id="dropzone">
+            <div class="upload-icon">🎬</div>
+            <div class="upload-text" id="file-label">Click or Drag Video Here</div>
+            <div class="upload-hint">MP4, MOV, AVI, or MKV supported</div>
+            <input type="file" name="file" id="file-input" accept="video/*" required>
+        </div>
+
+        <!-- Visibility Selection -->
+        <div class="form-group">
+            <label>Who can see this?</label>
+            <select name="vis">
+                <option value="public">🌍 Public (Share with World)</option>
+                <option value="private">🔒 Private (Only Me)</option>
+            </select>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn-submit">Save Video to Vault 🚀</button>
+    </form>
+</div>
+{% endblock %}

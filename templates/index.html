@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+{% endblock %}
+
+{% block content %}
+<!-- Section 1: Hero -->
+<div class="hero">
+    <div class="badge-top">✨ Welcome to the Future of Memories</div>
+    <h1>Capture Every <br><span class="gradient-text">Beautiful Moment</span></h1>
+    <p>Don't let your stories fade away. MemoryShare is the most secure and elegant way to preserve your life's journey, frame by frame.</p>
+    
+    <div class="hero-btns">
+        {% if current_user.is_authenticated %}
+            <a href="{{ url_for('upload_photo') }}" class="btn-main">Start Your Vault 🚀</a>
+        {% else %}
+            <a href="{{ url_for('signup') }}" class="btn-main">Join the Community - Free</a>
+            <a href="{{ url_for('gallery_photos') }}" class="btn-outline">Explore Stories</a>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Section 2: Infinite CSS Slider (Aapki Gallery ki Images) -->
+<div class="slider-section">
+    <h3 class="slider-title">Community Highlights 🎞️</h3>
+    <div class="slider-container">
+        <div class="slider-track">
+            {% if slider_posts %}
+                {# Loop 1: Real Images #}
+                {% for post in slider_posts %}
+                    <div class="slide">
+                        <img src="{{ url_for('static', filename='images/' + post.filename) }}" alt="{{ post.title }}">
+                    </div>
+                {% endfor %}
+                {# Loop 2: Duplicate for seamless scroll (Agar images kam hain toh repeat hongi) #}
+                {% for post in slider_posts %}
+                    <div class="slide">
+                        <img src="{{ url_for('static', filename='images/' + post.filename) }}" alt="{{ post.title }}">
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p style="text-align: center; color: #888;">No public memories yet. Start uploading to fill this space!</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- Section 3: Why Choose Us -->
+<div class="features-container">
+    <h2 class="section-heading">Built for Your Story</h2>
+    <div class="feature-grid">
+        <div class="f-card">
+            <div class="f-icon">🔒</div>
+            <h3>End-to-End Privacy</h3>
+            <p>Your private vault is yours alone. We use bank-grade security to keep your personal clips and photos safe.</p>
+        </div>
+        <div class="f-card">
+            <div class="f-icon">🎥</div>
+            <h3>Cinematic Experience</h3>
+            <p>View your videos in high definition with our modern, immersive media player.</p>
+        </div>
+        <div class="f-card">
+            <div class="f-icon">✨</div>
+            <h3>Infinite Storage</h3>
+            <p>From the first step of your child to your graduation day—save everything without limits.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Section 4: Motivational Footer -->
+<div class="motivation-banner">
+    <h2>"A picture is a secret about a secret. <br> The more it tells you, the less you know."</h2>
+    <p>— Diane Arbus</p>
+    <a href="{{ url_for('signup') }}" class="btn-main small">Start Your Journey Today</a>
+</div>
+{% endblock %}

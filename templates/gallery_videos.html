@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/gallery.css') }}">{% endblock %}
+
+{% block content %}
+<h1 class="section-title">Public Videos 🎥</h1>
+<div class="media-grid">
+    {% for post in posts %}
+    <div class="card">
+        <a href="{{ url_for('view_memory', post_id=post.id) }}">
+            <!-- Card Media Wrapper -->
+            <div class="card-media">
+                <video muted class="preview-video">
+                    <source src="{{ url_for('static', filename='videos/' + post.filename) }}" type="video/mp4">
+                </video>
+            </div>
+            <!-- Card Info -->
+            <div class="card-info">
+                <h3 class="card-title">{{ post.title }}</h3>
+                <p style="font-size: 0.8rem; color: #888;">By: {{ post.author.username }}</p>
+            </div>
+        </a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

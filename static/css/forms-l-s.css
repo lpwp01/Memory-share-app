@@ -1,0 +1,87 @@
+/* static/css/forms.css */
+
+.form-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+}
+
+.form-box {
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(20px);
+    padding: 40px;
+    border-radius: 40px;
+    width: 100%;
+    max-width: 450px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.form-box h2 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-bottom: 30px;
+    color: #222;
+}
+
+.input-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    margin-left: 10px;
+    color: #444;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 15px 25px;
+    border-radius: 50px;
+    border: 1px solid rgba(0,0,0,0.05);
+    background: white;
+    font-size: 1rem;
+    outline: none;
+    transition: 0.3s;
+}
+
+.input-group input:focus {
+    border-color: #ff007a;
+    box-shadow: 0 0 15px rgba(255, 0, 122, 0.1);
+}
+
+.btn-auth {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(45deg, #ff007a, #7000ff);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(255, 0, 122, 0.3);
+    transition: 0.3s;
+    margin-top: 10px;
+}
+
+.btn-auth:hover {
+    transform: scale(1.02);
+    box-shadow: 0 15px 30px rgba(255, 0, 122, 0.4);
+}
+
+.switch-text {
+    margin-top: 25px;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.switch-text a {
+    color: #7000ff;
+    font-weight: 700;
+}

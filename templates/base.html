@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MemoryShare</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="{{ url_for('home') }}" class="logo">MemoryShare ✨</a>
+        
+        <div class="hamburger">
+            <span></span><span></span><span></span>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+
+            <!-- Gallery Dropdown -->
+            <li class="nav-item">
+                <a href="javascript:void(0)" class="dropdown-toggle">Gallery ▾</a>
+                <div class="dropdown-menu">
+                    <a href="{{ url_for('gallery_photos') }}">Photos 📸</a>
+                    <a href="{{ url_for('gallery_videos') }}">Videos 🎥</a>
+                </div>
+            </li>
+
+            <li><a href="{{ url_for('about') }}">About</a></li>
+            <li><a href="{{ url_for('contact') }}">Contact</a></li>
+
+            <!-- Login/Upload Logic -->
+            {% if current_user.is_authenticated %}
+                <!-- Upload Dropdown -->
+                <li class="nav-item">
+                    <a href="javascript:void(0)" class="dropdown-toggle btn-upload">Upload +</a>
+                    <div class="dropdown-menu">
+                        <a href="{{ url_for('upload_photo') }}">Upload Photo</a>
+                        <a href="{{ url_for('upload_video') }}">Upload Video</a>
+                    </div>
+                </li>
+                
+                <li><a href="{{ url_for('profile') }}">Profile</a></li>
+                <li><a href="{{ url_for('logout') }}" style="color: #ff4d4d;">Logout</a></li>
+            {% else %}
+                <li><a href="{{ url_for('login') }}">Login</a></li>
+                <li><a href="{{ url_for('signup') }}">Sign Up</a></li>
+            {% endif %}
+        </ul>
+    </nav>
+
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        
+        {% block content %}{% endblock %}
+    </div>
+
+    <!-- NEW FOOTER ADDED HERE -->
+    <footer class="footer">
+        <p>Created by <span class="creator-name">lpwp_creation</span> 2025</p>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

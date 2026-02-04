@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/contact.css') }}">
+<div class="page-header">
+    <h1>Contact Us</h1>
+    <p>Have questions? We'd love to hear from you.</p>
+</div>
+
+<div class="container">
+    <div class="info-card" style="max-width: 600px;">
+        <form action="#" method="POST">
+            <div style="text-align: left; margin-bottom: 20px;">
+                <label style="font-weight: bold; color: #444;">Your Name</label>
+                <input type="text" placeholder="Enter your name" style="width: 100%; padding: 12px; border: 2px solid #eee; border-radius: 10px; margin-top: 5px;">
+            </div>
+
+            <div style="text-align: left; margin-bottom: 20px;">
+                <label style="font-weight: bold; color: #444;">Your Email</label>
+                <input type="email" placeholder="Enter your email" style="width: 100%; padding: 12px; border: 2px solid #eee; border-radius: 10px; margin-top: 5px;">
+            </div>
+
+            <div style="text-align: left; margin-bottom: 20px;">
+                <label style="font-weight: bold; color: #444;">Message</label>
+                <textarea rows="5" placeholder="How can we help?" style="width: 100%; padding: 12px; border: 2px solid #eee; border-radius: 10px; margin-top: 5px;"></textarea>
+            </div>
+
+            <button type="submit" style="width: 100%; padding: 15px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 50px; font-size: 16px; font-weight: bold; cursor: pointer;">
+                Send Message
+            </button>
+        </form>
+        
+        <div style="margin-top: 30px; border-top: 1px solid #eee; padding-top: 20px;">
+            <p>Or email us directly at: <a href="mailto:support@memoryshare.com" style="color: #667eea;">support@memoryshare.com</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}

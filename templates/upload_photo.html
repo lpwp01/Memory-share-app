@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/forms.css') }}">{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h2>📸 Upload Photo</h2>
+    <form method="POST" enctype="multipart/form-data">
+        <div class="form-group">
+            <label>Title</label>
+            <input type="text" name="title" placeholder="A beautiful memory..." required>
+        </div>
+
+        <div class="form-group">
+            <label>Description</label>
+            <textarea name="desc" placeholder="Tell us the story..."></textarea>
+        </div>
+
+        <!-- Drag & Drop Area -->
+        <div class="file-upload-wrapper">
+            <div class="upload-icon">🖼️</div>
+            <div class="upload-text">Click or Drag Photo Here</div>
+            <div class="upload-hint">PNG, JPG, JPEG, WEBP are supported</div>
+            <input type="file" name="file" accept="image/*" required>
+        </div>
+
+        <div class="form-group">
+            <label>Visibility</label>
+            <select name="vis">
+                <option value="public">🌍 Public (Gallery)</option>
+                <option value="private">🔒 Private (Only Me)</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn-submit">Upload to Vault 🚀</button>
+    </form>
+</div>
+{% endblock %}
